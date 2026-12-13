@@ -11,14 +11,14 @@ jobs:
           distribution: temurin
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.7
+          gradle-version: 9.6.0
       - run: |
           mkdir src
           unzip -q russian-course-android-source.zip -d src
           cd src/russian-course-android
-          cat .github/workflows/* BUILD_APK_RU.md 2>/dev/null || true
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
           path: "**/*.apk"
+          
