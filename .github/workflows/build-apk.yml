@@ -19,21 +19,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Download Gradle
-        run: |
-          curl -L https://services.gradle.org/distributions/gradle-8.9-bin.zip -o gradle.zip
-          unzip -q gradle.zip
-
-      - name: Extract Android project
-        run: |
-          unzip -q russian-course-5-9-android-build.zip -d project
-          test -d project/android-wrapper
-
+          java-version: '17 
       - name: Build APK
         run: |
           cd project/android-wrapper
