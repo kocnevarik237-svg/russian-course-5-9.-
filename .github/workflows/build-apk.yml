@@ -10,11 +10,12 @@ jobs:
           java-version: 17
           distribution: temurin
       - run: |
-          ls -la
-          F=$(find . -name "gradlew" | head -n 1)
+          mkdir src
+          unzip -q russian-course-android-source.zip -d src
+          F=$(find src -name "gradlew" | head -n 1)
           if [ -z "$F" ]; then
-            echo "NO GRADLEW FOUND"
-            find . -maxdepth 3
+            echo "FILES INSIDE ZIP:"
+            find src -maxdepth 3
             exit 1
           fi
           cd "$(dirname "$F")"
@@ -24,3 +25,4 @@ jobs:
         with:
           name: apk
           path: "**/*.apk"
+          
