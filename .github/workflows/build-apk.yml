@@ -9,9 +9,19 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
-      - run: chmod +x gradlew
-      - run: ./gradlew assembleDebug
+      - run: |
+          ls -la
+          F=$(find . -name "gradlew" | head -n 1)
+          if [ -z "$F" ]; then
+            echo "NO GRADLEW FOUND"
+            find . -maxdepth 3
+            exit 1
+          fi
+          cd "$(dirname "$F")"
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
           path: "**/*.apk"
+          
