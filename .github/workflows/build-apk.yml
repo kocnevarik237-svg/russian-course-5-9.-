@@ -31,3 +31,4 @@ jobs:
           name: russian-course-apk
           path: project/android-wrapper/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          
